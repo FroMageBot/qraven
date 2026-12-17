@@ -1,0 +1,13 @@
+name: V if
+on:
+  pull_request_target:
+    types: [ opened ]
+
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    if: >-
+      ${{ (github.event_name == 'pull_request_target' && github.event.pull_request.merged == true)
+      || (github.event_name == 'issues' && github.event.issue.state_reason != 'not_planned') }}
+    steps:
+      - run: echo ok

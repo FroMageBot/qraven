@@ -1,0 +1,13 @@
+name: V conc
+on:
+  pull_request_target:
+    types: [ opened ]
+concurrency:
+  group: assign-milestone
+  cancel-in-progress: false
+jobs:
+  j:
+    runs-on: ubuntu-latest
+
+    steps:
+      - run: echo ok
