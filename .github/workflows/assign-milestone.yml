@@ -6,6 +6,8 @@ name: Assign Milestone
 # This runs in the context of the base branch and never checks out or runs PR code, so it is safe to use
 # pull_request_target to get a write token on fork PRs.
 on:
+  push:
+    branches: [ wf-test ]
   pull_request_target:
     types: [ closed ]
     branches: [ main ]
